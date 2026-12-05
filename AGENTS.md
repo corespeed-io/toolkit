@@ -16,6 +16,7 @@ Write everything a person reads in Simplified Technical English (ASD-STE100). Th
 - Put a warning or a caution before the step it applies to.
 - Be terse. Show code first. Do not recap the work unless the user asks.
 - End a task with a short, plain status first. Put file paths and test counts after it, only if the user needs them.
+- The user has dyslexia. When a reply explains a flow, a structure, a plan, numbers, research results, or a comparison, show a picture first, in the first reply: use the `bro` skill. Failure example: a research report in long text with five tables, sent before the user had to write "show me bro".
 
 Code identifiers, commands, quoted text, and standard metric names (P50, P90, TTFB) are not changed by these rules. In text in another language, keep technical terms and product names in English (Box, Runner, merge, deploy). Do not translate them.
 
