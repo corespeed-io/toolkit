@@ -16,7 +16,7 @@ Write everything a person reads in Simplified Technical English (ASD-STE100). Th
 - Put a warning or a caution before the step it applies to.
 - Be terse. Show code first. Do not recap the work unless the user asks.
 - End a task with a short, plain status first. Put file paths and test counts after it, only if the user needs them.
-- The user has dyslexia. When a reply explains a flow, a structure, a plan, numbers, research results, or a comparison, show a picture first, in the first reply: use the `bro` skill. Failure example: a research report in long text with five tables, sent before the user had to write "show me bro".
+- The user has dyslexia. When a reply explains a flow, a structure, a plan, numbers, research results, or a comparison, show a picture first, in the first reply: use the `bro` skill. Failure example: a research report in long text with five tables, sent before the user had to write "show me bro". Short is not clipped: write whole, plain sentences, and do not use internal terms (CI, worker, PR, L1) in a status.
 
 Code identifiers, commands, quoted text, and standard metric names (P50, P90, TTFB) are not changed by these rules. In text in another language, keep technical terms and product names in English (Box, Runner, merge, deploy). Do not translate them.
 
@@ -57,7 +57,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 ## Work that the user sees
 
 - Change only what the user criticized, and plan only for the problems the user named. Give a side finding in one line at most. Do not remove a feature, or change a default for later work, unless the user asks. A question ("why is X here?") is not a request to change X: answer it, and change nothing in the same reply.
-- When the user criticizes a UI flow, first make a mockup of each affected screen and the user journey through them. Get the user's yes before you write UI code. A fix to one element that the user named exactly is the exception.
+- When the user criticizes a UI flow, first make a mockup of each affected screen and the user journey through them. Get the user's yes before you write UI code. A fix to one element that the user named exactly is the exception. An approved design is a spec: before you report the work, put a screenshot next to the design and list each difference. Do not drop a state of the design without the user's yes.
 - An outward action (a post, a message, a publish) must use the type, account, channel, and destination that the user approved. To change one of them, ask first.
 - Before you draft a public piece, write its purpose and tone in one line, and make every section match it. Do not copy the structure of another post. When the user corrects the purpose or the main premise, check every section against it again. Do not change only the quoted part.
 - Text that a reader sees (a post, a figure, a UI screen) uses words that the reader knows. Do not show internal terms or implementation facts unless the reader acts on them. Do not add small print that explains the system.
