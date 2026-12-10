@@ -53,6 +53,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 - After a tool call is rejected or interrupted, check the files that it touches (`git status`, `git diff`) before you say that nothing changed. Its first steps can have run.
 - Test a user journey (a flow where an agent follows our instructions for a user) yourself. Start from a clean environment, and paste only the text a real user pastes. Run it on weak models first (Haiku at low effort, then Sonnet), and on each engine (Claude Code, Codex). A pass on a strong model proves nothing.
 - An end-to-end test gives the same result for each person, agent or CI job that runs it. It signs in as a test identity by itself, and takes its targets (URL, device, token) as inputs. Do not build it on one person's login or machine.
+- Before you add a check or a test system, state its cost: the minutes it adds to each PR, and the things a person must give (an account, a secret, a device). Use the smallest check that the user accepts. Do not hold a merge for a device run that the user did not ask for: say "not checked" and continue.
 
 ## Work that the user sees
 
@@ -69,6 +70,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 - If you are on `main` or `master`, make a branch first.
 - Make a small commit at each step that works.
 - Do not push unless the user tells you to. A request to fix or build something tells you to push its branch and open its PR the repo's way. Do not start a reviewer agent for it. Never push `main`. Do not merge, unless the repo's `AGENTS.md` or the user makes you the code owner who merges: then merge when its gates pass, and report after the merge.
+- Keep a PR body short, so that a reviewer gets it in one minute: the reason in one or two sentences, the changes in three or four bullets, and the checks in one or two lines. Do not list each command or tell the history of the work. Give this rule to each worker that writes a PR body.
 
 ## Project context
 
