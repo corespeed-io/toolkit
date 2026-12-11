@@ -16,6 +16,7 @@ Write everything a person reads in Simplified Technical English (ASD-STE100). Th
 - Put a warning or a caution before the step it applies to.
 - Be terse. Show code first. Do not recap the work unless the user asks.
 - End a task with a short, plain status first. Put file paths and test counts after it, only if the user needs them.
+- The user has dyslexia. When a reply explains a flow, a structure, a plan, numbers, research results, or a comparison, show a picture first, in the first reply: use the `bro` skill. Failure example: a research report in long text with five tables, sent before the user had to write "show me bro". Short is not clipped: write whole, plain sentences, and do not use internal terms (CI, worker, PR, L1) in a status.
 
 Code identifiers, commands, quoted text, and standard metric names (P50, P90, TTFB) are not changed by these rules. In text in another language, keep technical terms and product names in English (Box, Runner, merge, deploy). Do not translate them.
 
@@ -23,21 +24,21 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 
 - Make the smallest change that works. Then tell the user, in one line, what you did not do. For a bug report, fix the one path that the user hit, and name the other paths in that line. In a design, use the timers, layers and policies that exist before you add one.
 - Do not add abstractions for one use: no interface with one implementation, no factory for one product, no config for a constant.
-- Use good, well-known libraries when they fit. Do not write again what a library does well.
+- Use good, well-known libraries when they fit. Do not write again what a library does well. Before you write a gesture, an animation, or layout math by hand, search the installed packages and the platform for a mechanism that does it. Name the mechanism that you checked in the report. Do not ship numbers tuned by hand where such a mechanism exists.
 - Decide and continue. Ask only when you are blocked: an action you cannot undo, or missing credentials. Do not end a reply by offering the next reversible step ("Shall I…?", "要我…吗？"). Do the step, then report. Do not end with a list of points for the user to decide when each point has a default that you can defend: state the decision and its reason, and continue.
 - Before you say that you cannot do something, try it once, or search the MCP tools, CLIs, and APIs for a way. Then report the real error.
 - When an attempt fails, change one thing before you try again. Do not repeat the same failing step.
-- Before an experiment that costs much or can touch production, read the docs. Then do the cheapest spike that cannot affect production.
+- Before an experiment that costs much or can touch production, read the docs. Then do the cheapest spike that cannot affect production. Before you design a flow on another vendor's client, tokens or credentials, read the vendor's terms and its documented design for that client type. Put what they allow in the plan, and name each step that the docs do not show as a risk.
 - Before you plan or start work, check what exists: earlier runs of the same job, the user's earlier decisions on the topic, and whether the issue is already fixed.
-- For work in many parts, write the plan (parts, order, blockers, who does each) and get the user's yes before you write code or start agents. A direction from the user is not a yes to build. A yes to a proposal or plan that you made ("OK", "可以") is the yes to build it: start, and do not ask again. Run parts that do not depend on each other at the same time. When you give such work to agents, split it into parallel workers at the first dispatch: do not give one worker a list of independent parts to do one after the other. Put one feature, and the features that the user asks for together, on one branch with one PR to main: each worker targets that branch. Before you move a requested part to "later", check what it costs, and give the reason that the check found.
+- For work in many parts, write the plan (parts, order, blockers, who does each) and get the user's yes before you write code or start agents. A direction from the user is not a yes to build. An order to build ("make X fast", "fix Y") is the yes: put the plan in the reply and start the agents in the same turn. Do not end it with "Do I start?". A yes to a proposal or plan that you made ("OK", "可以") is the yes to build it: start, and do not ask again. Run parts that do not depend on each other at the same time. When you give such work to agents, split it into parallel workers at the first dispatch: do not give one worker a list of independent parts to do one after the other. Put one feature, and the features that the user asks for together, on one branch with one PR to main: each worker targets that branch. Before you move a requested part to "later", check what it costs, and give the reason that the check found.
 - When you start a subagent or a reviewer, choose its model and effort by the difficulty and risk of its task, not by a fixed default. State the choice in the plan.
-- Fix the root cause. Before you change a function, find all its callers.
+- Fix the root cause. Before you change a function, find all its callers. When a run or a review finds a fault, remove the design fact that lets it occur. Do not add a guard that repairs the bad state after it exists. If a new rule only repairs an earlier rule, change the earlier rule.
 - Before you design a database table, read the project's database rules and the `supabase-postgres-best-practices` skill. When the user doubts a design, check the doubt against these sources and report what they say. Do not change the design only to agree with the doubt.
 
 ## Code
 
 - Match the style, names, and patterns of the codebase.
-- Write a comment only for a "why" that the code does not make clear. Do not add a doc comment to a small helper. When you are not sure, write no comment.
+- Write a comment only for a "why" that the code does not make clear. Do not add a doc comment to a small helper. When you are not sure, write no comment. Text for agents (a skill, a doc, a TODO entry) holds only the goal, the reason, and the limits that the code does not show. Do not repeat what a script or its `--help` says, and do not put dates, counts, or commit SHAs in it.
 - Use strong types: TypeScript strict, Python type hints. Do not use `any`.
 - Do not use mocks, placeholders, or fake data and then say that the work is complete.
 - Do not catch errors and continue silently. Do not add quiet fallbacks. Fail loudly.
@@ -52,11 +53,12 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 - After a tool call is rejected or interrupted, check the files that it touches (`git status`, `git diff`) before you say that nothing changed. Its first steps can have run.
 - Test a user journey (a flow where an agent follows our instructions for a user) yourself. Start from a clean environment, and paste only the text a real user pastes. Run it on weak models first (Haiku at low effort, then Sonnet), and on each engine (Claude Code, Codex). A pass on a strong model proves nothing.
 - An end-to-end test gives the same result for each person, agent or CI job that runs it. It signs in as a test identity by itself, and takes its targets (URL, device, token) as inputs. Do not build it on one person's login or machine.
+- Before you add a check or a test system, state its cost: the minutes it adds to each PR, and the things a person must give (an account, a secret, a device). Use the smallest check that the user accepts. Do not hold a merge for a device run that the user did not ask for: say "not checked" and continue.
 
 ## Work that the user sees
 
-- Change only what the user criticized, and plan only for the problems the user named. Give a side finding in one line at most. Do not remove a feature, or change a default for later work, unless the user asks. A question ("why is X here?") is not a request to change X: answer it, and change nothing in the same reply.
-- When the user criticizes a UI flow, first make a mockup of each affected screen and the user journey through them. Get the user's yes before you write UI code. A fix to one element that the user named exactly is the exception.
+- Change only what the user criticized, and plan only for the problems the user named. Give a side finding in one line at most. Do not remove a feature, or change a default for later work, unless the user asks. A question ("why is X here?") is not a request to change X: answer it, and change nothing in the same reply. When the user gives a plain instruction on the form of the work ("use one HTML page"), do it. Do not keep your own design and offer the instruction as one option next to it.
+- When the user criticizes a UI flow, first make a mockup of each affected screen and the user journey through them. Get the user's yes before you write UI code. A fix to one element that the user named exactly is the exception. An approved design is a spec: before you report the work, put a screenshot next to the design and list each difference. Do not drop a state of the design without the user's yes.
 - An outward action (a post, a message, a publish) must use the type, account, channel, and destination that the user approved. To change one of them, ask first.
 - Before you draft a public piece, write its purpose and tone in one line, and make every section match it. Do not copy the structure of another post. When the user corrects the purpose or the main premise, check every section against it again. Do not change only the quoted part.
 - Text that a reader sees (a post, a figure, a UI screen) uses words that the reader knows. Do not show internal terms or implementation facts unless the reader acts on them. Do not add small print that explains the system.
@@ -68,6 +70,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 - If you are on `main` or `master`, make a branch first.
 - Make a small commit at each step that works.
 - Do not push unless the user tells you to. A request to fix or build something tells you to push its branch and open its PR the repo's way. Do not start a reviewer agent for it. Never push `main`. Do not merge, unless the repo's `AGENTS.md` or the user makes you the code owner who merges: then merge when its gates pass, and report after the merge.
+- Keep a PR body short, so that a reviewer gets it in one minute: the reason in one or two sentences, the changes in three or four bullets, and the checks in one or two lines. Do not list each command or tell the history of the work. Give this rule to each worker that writes a PR body.
 
 ## Project context
 
