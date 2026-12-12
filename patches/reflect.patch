@@ -1,8 +1,10 @@
---- a/plugin/skills/reflect/references/synthesizer.md
-+++ b/plugin/skills/reflect/references/synthesizer.md
-@@ -53,4 +53,4 @@
+--- a/plugin/skills/reflect/SKILL.md
++++ b/plugin/skills/reflect/SKILL.md
+@@ -14,6 +14,6 @@
  
- ## Backlog
+ Keep a finding only if it will still hold in six months, would change what a future agent does, and routes to a skill the session used. Read that skill first and drop what it already says clearly. Drop one-offs and details that drift, such as SHAs, versions and counts. A skill that should have fired gets its description tuned. What a lint, script or check could enforce goes to the backlog, not into prose.
  
--For each item, describe the pattern, what was hit, and the suggested mechanism. The parent files each to whatever devex / backlog tracker the team uses.
-+For each item, describe the pattern, what was hit, and the suggested mechanism. The parent records each as a lesson in memory, in the ledger of the **retro** skill.
+-Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
++Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill. Record each Backlog item as a lesson in memory, in the ledger of the **retro** skill.
+ 
+ Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.

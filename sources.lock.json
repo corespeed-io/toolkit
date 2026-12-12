@@ -353,7 +353,7 @@
   "reflect": {
     "repo": "cursor/plugins",
     "path": "harness/pstack/claude-code/skills/reflect",
-    "commit": "6b0300214a09fd6029cfb7077043125758cd1fd2"
+    "commit": "04a5bf5f4f06732e9802b35828ba074a2c94676c"
   },
   "reframe": {
     "repo": "cursor/plugins",
@@ -438,7 +438,7 @@
   "use-railway": {
     "repo": "railwayapp/railway-skills",
     "path": "plugins/railway/skills/use-railway",
-    "commit": "526e95524e964ed326689cbac4464d97a58ab81c"
+    "commit": "38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc"
   },
   "vercel-cli": {
     "repo": "vercel/vercel-plugin",
