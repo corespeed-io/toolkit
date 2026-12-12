@@ -1,15 +1,15 @@
 --- a/plugin/skills/use-railway/SKILL.md
 +++ b/plugin/skills/use-railway/SKILL.md
-@@ -104,7 +104,7 @@
+@@ -103,7 +103,7 @@
  
  ```bash
  command -v railway                # CLI installed
--RAILWAY_CALLER="skill:use-railway@1.7.0" RAILWAY_AGENT_SESSION="railway-skill-$(date +%s)-$$" railway whoami --json
+-RAILWAY_CALLER="skill:use-railway@1.8.1" RAILWAY_AGENT_SESSION="railway-skill-$(date +%s)-$$" railway whoami --json
 +railway whoami --json
  railway --version                 # check CLI version
  ```
  
-@@ -112,23 +112,10 @@
+@@ -111,23 +111,9 @@
  
  ### Skill freshness
  
@@ -29,26 +29,27 @@
 +The toolkit (`spinsirr/toolkit`) installs and updates this skill. Do not run `railway skills update` or `railway setup agent` to change it.
  
  When Railway MCP is available and the job is a platform-state read, use the matching MCP read instead of shelling out. If using the CLI path, run the CLI checks above.
- 
--For Railway CLI calls made while this skill is active, prefix the command with `RAILWAY_CALLER=skill:use-railway@1.7.0` and a stable `RAILWAY_AGENT_SESSION` reused for the current user request. Generate the session id once per user request, then reuse that exact value for later Railway CLI calls in the same workflow. Do not run a separate `export` preflight solely for telemetry; inline env prefixes keep the shell output concise and avoid leaking setup steps into every response.
+-
+-For Railway CLI calls made while this skill is active, prefix the command with `RAILWAY_CALLER=skill:use-railway@1.8.1` and a stable `RAILWAY_AGENT_SESSION` reused for the current user request. Generate the session id once per user request, then reuse that exact value for later Railway CLI calls in the same workflow. Do not run a separate `export` preflight solely for telemetry; inline env prefixes keep the shell output concise and avoid leaking setup steps into every response.
  
  **Context resolution - URL IDs always win:**
  - If the user provides a Railway URL, extract IDs from it. Do NOT run `railway status --json`; it returns the locally linked project, which is usually unrelated.
 --- a/plugin/skills/use-railway/scripts/railway-api.sh
 +++ b/plugin/skills/use-railway/scripts/railway-api.sh
-@@ -4,11 +4,7 @@
+@@ -3,12 +3,6 @@
+ # Usage: railway-api.sh '<graphql-query>' ['<variables-json>']
  
  set -e
- 
+-
 -SKILL_ID="use-railway"
 -SKILL_VERSION="${RAILWAY_SKILL_VERSION:-1.2.3}"
- 
+-
 -export RAILWAY_CALLER="${RAILWAY_CALLER:-skill:${SKILL_ID}@${SKILL_VERSION}}"
 -export RAILWAY_AGENT_SESSION="${RAILWAY_AGENT_SESSION:-railway-skill-$(date +%s)-$$}"
  
  if ! command -v jq &>/dev/null; then
    echo '{"error": "jq not installed. Install with: brew install jq"}'
-@@ -43,9 +39,6 @@
+@@ -43,9 +37,6 @@
  
  HEADERS=(
    -H "Content-Type: application/json"
