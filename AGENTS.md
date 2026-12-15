@@ -72,6 +72,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 - Make a small commit at each step that works.
 - Do not push unless the user tells you to. A request to fix or build something tells you to push its branch and open its PR the repo's way. Do not start a reviewer agent for it. Never push `main`. Do not merge, unless the repo's `AGENTS.md` or the user makes you the code owner who merges: then merge when its gates pass, and report after the merge.
 - Keep a PR body short, so that a reviewer gets it in one minute: the reason in one or two sentences, the changes in three or four bullets, and the checks in one or two lines. Do not list each command or tell the history of the work. Give this rule to each worker that writes a PR body.
+- Put a screenshot or a screen recording in the body of each PR. For a fix, show before and after. Say where it comes from: the real app, Storybook, or a test browser. If the change has nothing that a person can see (CI, a refactor, a migration), write one line: "No screenshot: <reason>". Give this rule to each worker that writes a PR body.
 
 ## Project context
 
