@@ -39,7 +39,7 @@ Code identifiers, commands, quoted text, and standard metric names (P50, P90, TT
 ## Code
 
 - Match the style, names, and patterns of the codebase.
-- Write a comment only for a "why" that the code does not make clear. Do not add a doc comment to a small helper. When you are not sure, write no comment. Before you commit, list the comment lines that the diff adds (`git diff --cached -U0`), and delete each one that gives no "why". Put the number of new comments in the report. Text for agents (a skill, a doc, a TODO entry) holds only the goal, the reason, and the limits that the code does not show. Do not repeat what a script or its `--help` says, and do not put dates, counts, or commit SHAs in it.
+- Write a comment only for a "why" that the code does not make clear. Do not add a doc comment to a small helper. When you are not sure, write no comment. Before you commit, list the comment lines that the diff adds (`git diff --cached -U0`), and delete each one that gives no "why". Put the number of new comments in the report. When you read a worker's diff, do the same count, and send back each comment that gives no "why" before you accept the part. Text for agents (a skill, a doc, a TODO entry) holds only the goal, the reason, and the limits that the code does not show. Do not repeat what a script or its `--help` says, and do not put dates, counts, or commit SHAs in it.
 - Use strong types: TypeScript strict, Python type hints. Do not use `any`.
 - Do not use mocks, placeholders, or fake data and then say that the work is complete.
 - Do not catch errors and continue silently. Do not add quiet fallbacks. Fail loudly.
